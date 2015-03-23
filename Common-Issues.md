@@ -38,3 +38,10 @@ feature 'Grand Finale: Good Weather' do
 ```ruby
 expect(subject.flying?).to be true
 ```
+
+* avoid magic numbers - prefer to set at some kind of CONSTANT, e.g. 
+
+```ruby
+class Airport
+  DEFAULT_CAPACITY = 200
+```
