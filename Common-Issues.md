@@ -1,3 +1,17 @@
 
 
 * it's good practice to refer to instance variables like @planes with the attr_reader you have created, so this line of code could be planes << plane
+
+* Don't need plane1 here - when the plane is in the array it will just be the same as plane.  Ideally we should be failing with an error of our own when the plane is not in the array rather than leaving it to through a no method exception for nil when it is not present:
+
+```ruby
+  def plane_take_off(plane)
+    fail 'Airport Empty' if @planes.empty?
+    fail 'Stormy Weather' if stormy_weather?
+    plane1 = @planes.delete(plane)
+    plane1.take_off!
+    plane1
+  end
+```
+
+* also regarding above, better to call method just 'take_off'
