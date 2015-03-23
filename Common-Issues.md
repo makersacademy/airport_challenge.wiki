@@ -24,3 +24,11 @@ feature 'Grand Finale: Good Weather' do
   planes = []
   6.times { planes << Plane.new }
 ```
+
+* ensure test description matches what test actually does:
+
+```ruby
+    it 'can return the landed planes' do
+      expect(subject.planes).to eq []
+    end
+```
