@@ -15,3 +15,12 @@
 ```
 
 * also regarding above, better to call method just 'take_off'
+
+* you shouldn't really be declaring variables here - they should be inside a before block
+
+```ruby
+feature 'Grand Finale: Good Weather' do
+  airport = Airport.new
+  planes = []
+  6.times { planes << Plane.new }
+```
