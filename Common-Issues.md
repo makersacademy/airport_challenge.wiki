@@ -32,3 +32,9 @@ feature 'Grand Finale: Good Weather' do
       expect(subject.planes).to eq []
     end
 ```
+
+* this could use a predicate, e.g. expect(subject).to be_flying
+
+```ruby
+expect(subject.flying?).to be true
+```
