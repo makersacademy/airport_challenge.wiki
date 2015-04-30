@@ -1,3 +1,5 @@
+* (maciejk77) gotta ensure class and file names match ...
+
 * avoid using terms that sound like questions when setting instance variables (Munded)
 
 ```ruby
