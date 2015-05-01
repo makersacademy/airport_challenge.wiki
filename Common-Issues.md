@@ -1,8 +1,3 @@
-
-[is rubocop-rspec too much?] --> not causing the described_class issue anyway (or maybe it is - inherited from my defaults ...) --> prefer 'subject'?
-[make sure coverage is in .gitignore]
-
-
 General Advice
 -------------
 
