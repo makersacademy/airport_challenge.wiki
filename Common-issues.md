@@ -16,8 +16,8 @@ end
 ### Command/Query naming and separation
 Methods should be _either_ **commands** or **queries**.  As a general rule:
 
-- Command methods should start with a verb: _what does the method do?_.
-- Query methods should be a noun.
+- Command methods should start with a verb: _what does the method do?_
+- Query methods should be a nounal.
 - Avoid naming query methods with a verb.
 - Avoid naming command methods with a noun.
 - Avoid depending on the return value of a command method (this rule is often broken).
