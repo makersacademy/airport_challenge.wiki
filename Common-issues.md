@@ -12,6 +12,17 @@ def initialize
   @capacity = DEFAULT_CAPACITY
 end
 ```
+
+### Command/Query naming and separation
+Methods should be _either_ **commands** or **queries**.  As a general rule:
+
+- Command methods should start with a verb: _what does the method do?_.
+- Query methods should be a noun.
+- Avoid naming query methods with a verb.
+- Avoid naming command methods with a noun.
+- Avoid depending on the return value of a command method (this rule is often broken).
+- Never have query methods that alter program state.
+
 ### Defining `attr_reader` then accessing the instance variable directly.
 ```ruby
 attr_reader :capacity
@@ -36,7 +47,7 @@ def initialize
 end
 ```
 
-### `if` / `elsif` with unrelated conditions
+### `if` / `elsif` with unrelated conditionals
 ```ruby
 if stormy?
   fail 'Bad weather'
