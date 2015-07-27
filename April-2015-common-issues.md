@@ -1,11 +1,11 @@
 ### Use of magic numbers (e.g. on capacity)
-```
+```ruby
 def initialize
   @capacity = 6
 end
 ```
 `6` is a numeric literal and its purpose in this statement is unclear.  Encapsulate in a constant:
-```
+```ruby
 DEFAULT_CAPACITY = 6
 
 def initialize
@@ -13,7 +13,7 @@ def initialize
 end
 ```
 ### Defining `attr_reader` then accessing the instance variable directly.
-```
+```ruby
 attr_reader :capacity
 
 def full?
@@ -21,8 +21,23 @@ def full?
 end
 ```
 Prefer delegating to the reader method (`planes.count >= capacity`) if it is defined, instead of accessing the instance variable.
-### `if` / `elsif` with unrelated conditions
+
+### Redundant initialization of instance variables
+Instance variables are initialized when first assigned.  The following is therefore redundant:
+```ruby
+def initialize
+ @name
+end
 ```
+And:
+```ruby
+def initialize
+  @name = nil
+end
+```
+
+### `if` / `elsif` with unrelated conditions
+```ruby
 if stormy?
   fail 'Bad weather'
 elsif full?
@@ -32,14 +47,14 @@ else
 end
 ```
 prefer separate methods for validation, or use guard clauses:
-```
+```ruby
 fail 'Bad weather' if stormy?
 fail 'Airport full if full?
 
 ...
 ```
-### Defining `attr_accessor` then adding an alias mutator (do one or the other)
-```
+### Defining `attr_accessor` then defining another mutator (do one or the other)
+```ruby
 class Plane
   attr_accessor :landed
 
@@ -49,28 +64,32 @@ class Plane
 end
 ```
 Which is the correct use of an instance of `Plane`?
-```
+```ruby
 plane.landed = true
 ```
 or
-```
+```ruby
 plane.land
 ```
-Prefer the mutator method (`land`) for more control over the value of `@landed`.
+Prefer the custom method (`land`) for more control over the value of `@landed` and use `attr_reader` instead.
+
+### Using `get_` and `set_` prefixes on methods
+This is a Java convention, but is disliked in Ruby.  Use `attr_*` conventions instead:  `status` over `get_status` and `status=` over `set_status`.
+
 ### Ternaries for returning booleans
-```
+```ruby
 def stormy?
   weather == :stormy ? true : false
 end
 ```
 `weather == :stormy` is already a boolean expression, so the ternary is redundant.  Use ternaries when you want to return values other than `true` and `false`.  Otherwise, just return the boolean:
-```
+```ruby
 def stormy?
   weather == :stormy
 end
 ```
 ### Declaring a subject instead of using RSpec `subject`
-```
+```ruby
 describe Plane do
   let(:plane) { Plane.new }
 
@@ -81,7 +100,7 @@ describe Plane do
 end
 ```
 Is the same as:
-```
+```ruby
 describe Plane do
   it 'can land'
     subject.land
@@ -89,23 +108,34 @@ describe Plane do
   end
 end
 ```
-### Use of block syntax in stubs instead of `.and_return`
+Or, use a named subject:
+```ruby
+describe Plane do
+  subject(:plane) { Plane.new }
+
+  it 'can land'
+    plane.land
+    expect(plane).to be_landed
+  end
+end
 ```
+### Use of block syntax in stubs instead of `.and_return`
+```ruby
 plane = double :plane
 allow(plane).to receive(:landed?) { true }
 ```
 Use the block if you need to give the `landed?` stub some code, otherwise prefer:
-```
+```ruby
 plane = double :plane
 allow(plane).to receive(:landed?).and_return true
 ```
 Or use the shortcut syntax:
-```
+```ruby
 plane = double :plane, landed?: true
 ```
 ### Use before blocks to set up objects rather than repeat code
 ### Incomplete unit tests (or too similar to feature tests)
-```
+```ruby
 describe Airport do
   let(:plane) { double :plane }
 
@@ -117,7 +147,7 @@ describe Airport do
 end
 ```
 This only tests half of the requirements (depending on your design).  We are not *expecting* that the `land` method of `plane` is called:
-```
+```ruby
 describe Airport do
   let(:plane) { double :plane }
 
