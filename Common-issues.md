@@ -23,7 +23,7 @@ Methods should be _either_ **commands** or **queries**.  As a general rule:
 - Query methods should be a nounal.
 - Avoid naming query methods with a verb.
 - Avoid naming command methods with a noun.
-- Avoid depending on the return value of a command method (this rule is often broken).
+- Avoid depending on the return value of a command method (this rule is often broken!).
 - Never have query methods that alter program state.
 
 ### Defining `attr_reader` then accessing the instance variable directly.
