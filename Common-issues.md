@@ -14,7 +14,7 @@ end
 ```
 
 ### Use of strings instead of symbols
-Each time a string literal (e.g. `'flying'`) is interpreted by Ruby, a new string object is created in memory.  This can lead to lots of unnecessary objects being created when we're not interested in the string's _object identity_, just its _value_.  To overcome this, use symbols instead e.g.: `:flying`.
+Each time a string literal (e.g. `'flying'`) is interpreted by Ruby, a new string object is created in memory.  Therefore, every time a method is called that contains a string literal (e.g. `'sunny'`) a new object is created.  This can lead to lots of unnecessary objects being created when we're not interested in the _object identity_ of a string, just its _value_.  To overcome this, use symbols instead e.g.: `:flying`, `:sunny`.
 
 ### Command/Query naming and separation
 Methods should be _either_ **commands** or **queries**.  As a general rule:
