@@ -63,7 +63,7 @@ end
 prefer separate methods for validation, or use guard clauses:
 ```ruby
 fail 'Bad weather' if stormy?
-fail 'Airport full if full?
+fail 'Airport full' if full?
 
 ...
 ```
