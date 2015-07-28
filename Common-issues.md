@@ -13,6 +13,9 @@ def initialize
 end
 ```
 
+### Use of strings instead of symbols
+Each time a string literal (e.g. `'flying'`) is interpreted by Ruby, a new string object is created in memory.  This can lead to lots of unnecessary objects being created when we're not interested in a string's _object identity_, just its _value_.  To overcome this, use symbols instead e.g.: `:flying`.
+
 ### Command/Query naming and separation
 Methods should be _either_ **commands** or **queries**.  As a general rule:
 
