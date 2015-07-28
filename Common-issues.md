@@ -67,6 +67,8 @@ fail 'Airport full if full?
 
 ...
 ```
+### Defining `attr_accessor` when you mean `attr_reader`
+
 ### Defining `attr_accessor` then defining another mutator (do one or the other)
 ```ruby
 class Plane
