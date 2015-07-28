@@ -150,7 +150,7 @@ Or use the shortcut syntax:
 plane = double :plane, landed?: true
 ```
 ### Use before blocks to set up objects rather than repeat code
-### Incomplete unit tests (or too similar to feature tests)
+### Incomplete unit tests
 ```ruby
 describe Airport do
   let(:plane) { double :plane }
@@ -162,7 +162,7 @@ describe Airport do
   end
 end
 ```
-This only tests half of the requirements (depending on your design).  We are not *expecting* that the `land` method of `plane` is called:
+This only tests half of the requirements (depending on your design).  We are not testing that the `land` method of `plane` is called:
 ```ruby
 describe Airport do
   let(:plane) { double :plane }
@@ -174,6 +174,14 @@ describe Airport do
   end
 end
 ```
+Does every implementation in your code have associated unit tests?  For example, if you take off a plane:
+```
+def take_off(plane)
+  ...
+end
+```
+What if the airport has multiple planes?  Do you test that the correct plane is no longer in the airport?
+
 ### Mocking weather in feature tests with no stormy occurrence
 In the grand finale, don't mock out the weather so that it is *never* stormy.  Try to find ways to simulate a real run, but in such a way that your tests are not adversely affected by random behaviour.
 Ideally, this should be refactored into two separate tests.
