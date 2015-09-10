@@ -70,6 +70,9 @@ fail 'Airport full' if full?
 ### Defining `attr_accessor` when you mean `attr_reader`
 
 ### Defining `attr_accessor` then defining another mutator (do one or the other)
+
+[Reek Attribute Smell](https://github.com/troessner/reek/blob/master/docs/Attribute.md)
+
 ```ruby
 class Plane
   attr_accessor :landed
